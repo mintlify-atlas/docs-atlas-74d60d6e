@@ -1,0 +1,101 @@
+---
+title: 'Contributing'
+description: 'Learn how to set up a local development environment and contribute to SlothX Launcher.'
+---
+
+Contributions to SlothX Launcher are welcome. Whether you want to improve performance, simplify the codebase, enhance UI smoothness, or introduce new features, this guide covers everything you need to get started.
+
+## Get the source code
+
+Clone the repository from GitHub:
+
+```bash
+git clone https://github.com/SlothXTheDev/slothxlauncher
+```
+
+## Project structure
+
+```
+slothxlauncher/
+├── launcher/          # Source code and assets
+│   ├── main.py        # Application entry point
+│   ├── player_icon.png
+│   ├── studio_icon.png
+│   └── slothx_rblx_launcher.ico
+└── build/             # Pre-compiled .exe for end users
+```
+
+The `/launcher` directory contains the full Python source. The `/build` directory holds the pre-compiled binary distributed to users who don't want to build from source.
+
+## Set up your development environment
+
+<Steps>
+  <Step title="Install Python 3.10 or later">
+    Download Python from [python.org/downloads](https://www.python.org/downloads/). Make sure to check **Add Python to PATH** during installation.
+  </Step>
+
+  <Step title="Install the required dependency">
+    The only dependency needed to run the launcher in development mode is `Pillow`:
+
+    ```bash
+    pip install pillow
+    ```
+
+    <Note>
+      You only need to install `PyInstaller` if you plan to compile the app into an `.exe`. See the [building from source](/development/building-from-source) guide for full build instructions.
+    </Note>
+  </Step>
+
+  <Step title="Run the launcher">
+    From the `/launcher` directory, start the app directly with Python:
+
+    ```bash
+    python main.py
+    ```
+
+    This launches the full GUI without requiring a compiled executable, making it fast to iterate during development.
+  </Step>
+</Steps>
+
+## Key areas for contribution
+
+<CardGroup cols={2}>
+  <Card title="UI improvements" icon="layout-panel-top">
+    The launcher UI is built with `tkinter`. Improvements to layout, button styling, hover effects, or overall visual polish are welcome.
+  </Card>
+  <Card title="Performance" icon="gauge">
+    The version detection logic scans `%LOCALAPPDATA%\Roblox\Versions` by modification time. There may be faster or more reliable approaches worth exploring.
+  </Card>
+  <Card title="New features" icon="sparkles">
+    Ideas include better version detection, launch options, tray icon support, auto-update checking, or supporting additional Roblox client variants.
+  </Card>
+  <Card title="Bug fixes" icon="bug">
+    If you encounter an error — such as a missing executable not being handled gracefully — a fix is a great first contribution.
+  </Card>
+</CardGroup>
+
+## How to submit changes
+
+<Steps>
+  <Step title="Fork the repository">
+    Create a fork of [SlothXTheDev/slothxlauncher](https://github.com/SlothXTheDev/slothxlauncher) on GitHub.
+  </Step>
+
+  <Step title="Make your changes">
+    Work in a new branch. Keep changes focused — one logical change per pull request makes review faster.
+  </Step>
+
+  <Step title="Open a pull request">
+    Push your branch and open a pull request against the main repository. Describe what you changed and why.
+
+    You can also open an issue to suggest a feature or report a bug without submitting code.
+  </Step>
+</Steps>
+
+<Tip>
+  If you're unsure whether a change is a good fit, open an issue first to discuss it before investing time in implementation.
+</Tip>
+
+## License
+
+SlothX Launcher is released under the **MIT License**. You are free to modify, distribute, and use the code in your own projects. See the repository for the full license text.

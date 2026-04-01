@@ -1,0 +1,94 @@
+---
+title: 'Building from source'
+description: 'Compile SlothX Launcher into a standalone Windows executable from the source code.'
+---
+
+If you prefer to review and build the launcher yourself rather than downloading a pre-compiled binary, follow the steps below to compile it from source on Windows.
+
+## Requirements
+
+Before you begin, make sure you have the following installed:
+
+- **Python 3.10 or later** — [python.org/downloads](https://www.python.org/downloads/)
+- **pip** — included with Python 3.10+
+
+<Note>
+  SlothX Launcher targets Windows. The PyInstaller build command uses Windows path separators and produces a `.exe` output. Building on macOS or Linux is not supported.
+</Note>
+
+## Dependencies
+
+The launcher depends on two Python packages:
+
+| Package | Purpose |
+|---|---|
+| `Pillow` | Loads and renders the player and studio icon images |
+| `PyInstaller` | Bundles the Python script and assets into a single `.exe` |
+
+## Steps
+
+<Steps>
+  <Step title="Get the source code">
+    Download or clone the repository and navigate to the `/launcher` directory. It contains the following files:
+
+    ```
+    launcher/
+    ├── main.py
+    ├── player_icon.png
+    ├── studio_icon.png
+    └── slothx_rblx_launcher.ico
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Run the following commands to install both required packages:
+
+    ```bash
+    pip install pyinstaller pillow
+    ```
+
+    <Tip>
+      If you have multiple Python versions installed, use `pip3` or `python -m pip` to ensure you're installing into the correct environment.
+    </Tip>
+  </Step>
+
+  <Step title="Compile the executable">
+    From inside the `/launcher` directory, run the PyInstaller command:
+
+    ```bash
+    pyinstaller --noconsole --onefile --icon=slothx_rblx_launcher.ico --add-data "studio_icon.png;." --add-data "player_icon.png;." --add-data "slothx_rblx_launcher.ico;." --name="SlothLauncher" main.py
+    ```
+
+    Here is what each flag does:
+
+    | Flag | Description |
+    |---|---|
+    | `--noconsole` | Suppresses the terminal/console window when the app launches |
+    | `--onefile` | Bundles everything (Python runtime, dependencies, assets) into a single `.exe` |
+    | `--icon` | Sets the application icon displayed in Explorer and the taskbar |
+    | `--add-data "file;."` | Includes a static asset file and extracts it to the same directory at runtime |
+    | `--name="SlothLauncher"` | Sets the output filename |
+
+    <Note>
+      The `--add-data` separator is a semicolon (`;`) on Windows. This is the expected format for this build — do not replace it with a colon.
+    </Note>
+
+    <Warning>
+      All three `--add-data` entries (`studio_icon.png`, `player_icon.png`, and `slothx_rblx_launcher.ico`) must be present. The launcher will fail to display icons at runtime if any of these assets are missing.
+    </Warning>
+  </Step>
+
+  <Step title="Locate the output">
+    After the build completes, your compiled executable is located at:
+
+    ```
+    dist/SlothLauncher.exe
+    ```
+
+    You can move `SlothLauncher.exe` anywhere on your system and run it directly. No installation is required.
+
+    <Tip>
+      PyInstaller also creates a `build/` directory and a `SlothLauncher.spec` file during compilation. These are intermediate artifacts and are safe to delete after a successful build.
+    </Tip>
+  </Step>
+</Steps>

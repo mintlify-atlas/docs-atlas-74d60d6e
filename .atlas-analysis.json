@@ -1,0 +1,36 @@
+{
+  "projectType": "general",
+  "projectName": "SlothX Launcher",
+  "projectDescription": "A lightweight Windows desktop app that automatically detects and launches the latest version of Roblox Player or Roblox Studio, eliminating the need to re-pin Roblox after every update.",
+  "theme": "almond",
+  "primaryColor": "#7C3AED",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "quickstart"]
+      },
+      {
+        "group": "Development",
+        "pages": ["development/building-from-source", "development/contributing"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Automatically detects the latest installed version of Roblox Player and Roblox Studio",
+    "Single-click launch for either Roblox Player or Roblox Studio",
+    "No installation required — download and run the .exe directly",
+    "Minimal, modern dark-themed UI built with Python and tkinter",
+    "Open-source under the MIT license — inspect, build, or modify freely",
+    "Bundled as a standalone executable via PyInstaller"
+  ],
+  "publicApiSurface": [
+    "launch(app_name) — locates and launches the specified Roblox executable",
+    "get_latest_roblox_version() — returns the folder name of the most recently modified Roblox version",
+    "get_resource_path(filename) — resolves bundled asset paths for PyInstaller compatibility",
+    "center_window(win, width, height) — centers the tkinter window on screen",
+    "ToolTip(widget, text) — attaches a hover tooltip to a tkinter widget"
+  ]
+}

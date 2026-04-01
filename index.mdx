@@ -1,97 +1,45 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "SlothX Launcher"
+description: "A lightweight Windows app that automatically finds and launches the latest version of Roblox Player or Roblox Studio — no re-pinning required."
 ---
 
-## Setting up
+SlothX Launcher solves a frustrating problem every Roblox player knows: after each Roblox update, your taskbar and Start Menu shortcuts break. SlothX Launcher automatically detects your most recently installed Roblox version and launches the right executable with a single click.
 
-Get your documentation site up and running in minutes.
+No installation required. Just download and run.
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Download and launch Roblox in under a minute
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Build from source" icon="code" href="/development/building-from-source">
+    Compile the launcher yourself from the Python source
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Contributing" icon="code-pull-request" href="/development/contributing">
+    Help improve SlothX Launcher for everyone
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="GitHub" icon="github" href="https://github.com/SlothXTheDev/slothxlauncher">
+    View the source code and releases
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## How it works
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Download the launcher">
+    Grab `SlothXLauncher.exe` from the `/build` folder in the GitHub repository. No installer needed.
+  </Step>
+  <Step title="Run the launcher">
+    Double-click `SlothXLauncher.exe`. The launcher window opens immediately.
+  </Step>
+  <Step title="Choose your client">
+    Click **Roblox Player** to play games, or **Roblox Studio** to create. The launcher finds the latest version automatically and launches it.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Why SlothX Launcher?
 
-## Need inspiration?
+Every time Roblox updates, it installs into a new versioned folder under `%LOCALAPPDATA%\Roblox\Versions\`. This breaks any shortcuts or taskbar pins you had to the old version. SlothX Launcher scans that directory, finds the most recently modified version folder, and launches the correct executable — so you never have to hunt it down again.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  SlothX Launcher is 100% open-source under the MIT license. You can inspect the full source code, build it yourself, or fork it to add your own features.
+</Note>
